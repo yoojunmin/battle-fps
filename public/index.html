@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>Meadow Duel FPS</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,'Malgun Gothic',sans-serif;background:#10161c;color:#fff;overflow:hidden;user-select:none}
+#cv,#cv canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+.screen{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:radial-gradient(#27414f,#10161c);z-index:10}
+.hide{display:none!important}
+.card{background:#0009;padding:28px 36px;border-radius:12px;min-width:340px;text-align:center}
+.card h1{margin:0 0 10px}
+input,button{font:inherit;padding:10px 14px;border-radius:8px;border:0}
+input{width:100%;margin:8px 0}
+button{background:#e8a33d;color:#111;font-weight:700;cursor:pointer;width:100%;margin-top:8px}
+button:disabled{opacity:.5;cursor:default}
+#err{color:#ff8a8a;min-height:1.2em}.dim{opacity:.7;font-size:14px}
+#hud{position:fixed;inset:0;pointer-events:none;z-index:5;text-shadow:0 1px 3px #000}
+#hud>div{position:absolute}
+#tl{left:16px;top:12px}#tr{right:16px;top:12px;text-align:right}
+#cross{left:50%;top:50%;width:8px;height:8px;margin:-4px;border:2px solid #fff;border-radius:50%;opacity:.85}
+#hit{left:50%;top:50%;width:30px;height:30px;margin:-15px;color:#f33;font-size:30px;line-height:30px;text-align:center;opacity:0;transition:opacity .15s}
+#hpw{left:16px;bottom:16px;width:280px}
+#hpb{height:18px;background:#0007;border:2px solid #fff8;border-radius:4px;overflow:hidden}
+#hpf{height:100%;width:100%;background:#4cd964;transition:width .2s}
+#ammo{right:20px;bottom:90px;text-align:right;font-size:22px}
+#ammo b{font-size:38px}
+#inv{left:50%;bottom:14px;transform:translateX(-50%);display:flex;gap:8px}
+.slot{width:92px;padding:6px;background:#0008;border:2px solid #fff4;border-radius:6px;text-align:center;font-size:13px}
+.slot.on{border-color:#e8a33d;background:#e8a33d33}.slot.off{opacity:.35}
+#prompt{left:50%;top:62%;transform:translateX(-50%);font-size:18px;background:#0008;padding:6px 12px;border-radius:6px}
+#flash{inset:0;background:radial-gradient(transparent 40%,#e00 130%);opacity:0;transition:opacity .35s}
+#scope{inset:0;background:radial-gradient(circle at center,transparent 22%,#000 23%);display:none}
+#scope:after{content:'';position:absolute;left:50%;top:0;bottom:0;width:1px;background:#000}
+#scope:before{content:'';position:absolute;top:50%;left:0;right:0;height:1px;background:#000}
+#msg{left:50%;top:30%;transform:translateX(-50%);font-size:20px}
+#click,#end{position:fixed;inset:0;z-index:8;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#000a;gap:10px}
+#end h1{font-size:90px;margin:0;letter-spacing:6px}
+#end.win h1{color:#ffd54a;text-shadow:0 0 30px #ffb300;animation:pulse 1s infinite alternate}
+#end.lose h1{color:#ff5a5a}
+#end button{width:240px}
+@keyframes pulse{to{transform:scale(1.12)}}
+</style></head>
+<body>
+<div id="cv"></div>
+
+<div id="login" class="screen"><div class="card">
+  <h1>🎯 Meadow Duel</h1><div class="dim">1대1 온라인 FPS</div>
+  <input id="nick" maxlength="12" placeholder="닉네임 (2~12자)" autocomplete="off">
+  <div id="err"></div>
+  <button id="btnLogin">게임 시작</button>
+</div></div>
+
+<div id="lobby" class="screen hide"><div class="card">
+  <h1 id="lbName"></h1>
+  <div id="lbStats" class="dim"></div><br>
+  <div id="lbStatus">매칭 시작을 눌러 상대를 찾으세요</div>
+  <div id="lbCount" class="dim"></div>
+  <button id="btnQueue">매칭 시작</button>
+  <button id="btnCancel" class="hide">매칭 취소</button>
+</div></div>
+
+<div id="hud" class="hide">
+  <div id="tl"></div><div id="tr"></div><div id="cross"></div><div id="hit">✕</div>
+  <div id="hpw"><div id="hpb"><div id="hpf"></div></div><div id="hptxt">150 / 150</div></div>
+  <div id="ammo"></div><div id="inv"></div><div id="prompt" class="hide"></div>
+  <div id="flash"></div><div id="scope"></div><div id="msg"></div>
+</div>
+<div id="click" class="hide"><h2>클릭하여 전투 시작</h2>
+  <div class="dim">WASD 이동 · Shift 달리기 · Space 점프 · 좌클릭 발사 · 우클릭 조준 · R 재장전 · 1/2/3 무기 · E 줍기/탑승 · H 회복</div></div>
+<div id="end" class="hide"><h1 id="endT"></h1><div id="endS"></div><button id="btnBack">로비로 돌아가기</button></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="/socket.io/socket.io.js"></script>
+<script src="/terrain.js"></script>
+<script src="/game.js"></script>
+</body></html>
